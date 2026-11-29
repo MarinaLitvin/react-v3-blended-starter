@@ -1,6 +1,5 @@
 import axios from 'axios';
 import { Post } from '@/types/post';
-import { User } from '@/types/user';
 
 axios.defaults.baseURL = 'https://jsonplaceholder.typicode.com';
 
