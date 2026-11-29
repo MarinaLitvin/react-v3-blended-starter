@@ -43,8 +43,11 @@ export default function EditPostForm({ onClose, initialValues }: EditPostFormPro
   });
 
   const handleSubmit = (values: FormValues, actions: FormikHelpers<FormValues>) => {
-    mutation.mutate(values);
-    actions.resetForm();
+    mutation.mutate(values, {
+      onSuccess: () => {
+        actions.resetForm();
+      },
+    });
   };
 
   return (

@@ -3,19 +3,21 @@
 import * as Yup from 'yup';
 import { Field, Form, Formik, FormikHelpers, ErrorMessage } from 'formik';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+
 import { createPost, fetchUsers } from '@/lib/api';
+import type { User } from '@/types/user';
 
 import css from './CreatePostForm.module.css';
-import { User } from '@/types/user';
 
 const PostSchema = Yup.object().shape({
   title: Yup.string()
     .min(3, 'Title must be at least 3 characters')
-    .max(50, 'Content must be less than 50 characters')
+    .max(50, 'Title must be less than 50 characters')
     .required('Title is required'),
   body: Yup.string()
     .max(500, 'Content must be less than 500 characters')
     .required('Content is required'),
+  userId: Yup.string().required('Please select a user'),
 });
 
 interface PostFormProps {
@@ -25,11 +27,13 @@ interface PostFormProps {
 interface FormValues {
   title: string;
   body: string;
+  userId: string;
 }
 
 const initialValues: FormValues = {
   title: '',
   body: '',
+  userId: '',
 };
 
 export default function CreatePostForm({ onClose }: PostFormProps) {
@@ -50,9 +54,16 @@ export default function CreatePostForm({ onClose }: PostFormProps) {
   });
 
   const handleSubmit = (values: FormValues, actions: FormikHelpers<FormValues>) => {
-    mutate(values);
-
-    actions.resetForm();
+    mutate(
+      {
+        title: values.title,
+        body: values.body,
+        userId: Number(values.userId),
+      },
+      {
+        onSuccess: () => actions.resetForm(),
+      }
+    );
   };
 
   return (
@@ -70,19 +81,19 @@ export default function CreatePostForm({ onClose }: PostFormProps) {
             <Field id="body" as="textarea" name="body" rows="8" className={css.textarea} />
             <ErrorMessage name="body" component="span" className={css.error} />
           </div>
+
           <div className={`${css.formGroup} ${css.selectGroup}`}>
-            <label htmlFor="user">User</label>
+            <label htmlFor="userId">User</label>
             <span className={css.arrow}></span>
-            <Field as="select" id="user" name="user" className={css.select}>
-              {users &&
-                users.map(({ name, id }) => {
-                  return (
-                    <option key={id} value={id}>
-                      {name}
-                    </option>
-                  );
-                })}
+            <Field as="select" id="userId" name="userId" className={css.select}>
+              <option value="">Select a user</option>
+              {users?.map(({ name, id }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
             </Field>
+            <ErrorMessage name="userId" component="span" className={css.error} />
           </div>
         </div>
 

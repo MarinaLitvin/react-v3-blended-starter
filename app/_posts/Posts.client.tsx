@@ -47,7 +47,7 @@ export default function PostsClient({ userId }: PostsClientProps) {
     setSearchQuery(newQuery);
   }, 300);
 
-  const totalPages = Math.ceil(data.totalCount / 8);
+  const totalPages = Math.ceil((data?.totalCount ?? 0) / 8);
   const posts = data?.posts ?? [];
 
   return (
@@ -88,9 +88,7 @@ export default function PostsClient({ userId }: PostsClientProps) {
               )}
             </Modal>
           )}
-          {posts.length > 0 && (
-            <PostList posts={posts} toggleModal={toggleModal} toggleEditPost={toggleEditPost} />
-          )}
+          {posts.length > 0 && <PostList posts={posts} toggleEditPost={toggleEditPost} />}
         </section>
       </main>
     </div>
