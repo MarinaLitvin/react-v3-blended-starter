@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import { fetchPosts, fetchUserById } from '@/lib/api';
 import PostsClient from './Posts.client';
 
-type Props = {
+interface Props {
   params: Promise<{ slug: string[] }>;
-};
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

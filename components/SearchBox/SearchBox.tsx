@@ -9,7 +9,7 @@ export default function SearchBox({ onSearch }: SearchBoxProps) {
     <input
       className={css.input}
       type="text"
-      placeholder="Search notes"
+      placeholder="Search posts"
       onChange={(e) => onSearch(e.target.value)}
     />
   );
